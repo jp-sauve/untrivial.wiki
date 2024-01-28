@@ -5,16 +5,24 @@ The first is client routes, which are based in Remix. They can be server-side re
 
 Second is REST API routes, serving data to clients.
 
-## Client Routes
+## Remix Routes
 | Path | Description | Contains |
 | ---- | ---- | ---- |
 | / | Home page | (noauth) GM/Player CTA, Features, plans; (auth redir -> /dashboard) |
-| /dashboard | User Dashboard | Stuff | 
+| /register | GET | Registration form, redir to /welcome on submit | None |
+| /welcome | GET | Welcome screen | Authenticated && !firstLogin |
+| /join | GET | Form to join game by short code, redir to /game/[gameId]
+| /dashboard | User Dashboard | <isGM && GMLaunchCTA >, <CreateGameCTA> | Authenticated
 | /user/[id] | User profile page | Avatar, username |
 | /user/[id]/edit | 'Edit user profile' form | field for each property, save & cancel buttons |
 
 ## Server Routes
 rightUser() is authenticated as userId in path
+| Path | Verb | Description | Auth |
+| ---- | ---- | ---- | ---- |
+
+
+
 | Path | Verb | Description | Auth |
 | ---- | ---- | ---- | ---- |
 | /api/user | GET | Get list of users | Admin |
